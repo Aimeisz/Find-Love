@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Soulmate Finder"
+description = "A warm, playful soulmate-finder app where people share their interests, discover three compatibility matches, choose a final soulmate, manage their profile, and learn about its creator."
+version = "1.0.0"
+id = "artifacts/soulmate-finder"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20134
+
+[services.development]
+run = "pnpm --filter @workspace/soulmate-finder run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/soulmate-finder", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/soulmate-finder/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20134"
+BASE_PATH = "/"
